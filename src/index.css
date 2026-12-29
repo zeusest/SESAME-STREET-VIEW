@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Muppet Noir — newsprint cream, ink black, detective-tie crimson, felt green, badge slate & brass */
+  --color-canvas: #EAE1C8;
+  --color-surface: #FBF8EE;
+  --color-surface-soft: #E5DBC0;
+  --color-ink: #141311;
+  --color-ink-muted: #4D4739;
+  --color-border-hairline: #2A2722;
+  --color-noir-red: #B82924;
+  --color-noir-red-hover: #8E1F1B;
+  --color-badge-blue: #3B6E8C;
+  --color-badge-tint: #E2ECEE;
+  --color-brass: #C49B2C;
+  --color-brass-tint: #FDF3D0;
+  --color-felt-green: #3A7A3A;
+  --color-felt-tint: #E3EFE0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    /* Subtle vintage pulp comic newsprint halftone grain */
+    background-color: #EAE1C8;
+    background-image:
+      radial-gradient(rgba(20, 19, 17, 0.06) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(251, 248, 238, 0.25) 0%, rgba(196, 181, 148, 0.16) 100%);
+    background-size: 16px 16px, 100% 100%;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea, select {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B82924];
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Crisp ink-outlined comic-noir panel & button lift */
+.noir-panel {
+  border: 2px solid #141311;
+  background-color: #FBF8EE;
+  box-shadow: 3px 3px 0px #141311;
+}
+
+.noir-tile {
+  border: 2px solid #141311;
+  box-shadow: 3px 3px 0px #141311;
+}
+
+.noir-tile:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #141311;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

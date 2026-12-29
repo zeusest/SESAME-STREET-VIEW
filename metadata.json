@@ -1,0 +1,6 @@
+{
+  "name": "Sesame Street View",
+  "description": "A mobile-first 360° panorama production studio for brainstorming, slicing, enhancing, reassembling, and previewing equirectangular adventure-game environments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
